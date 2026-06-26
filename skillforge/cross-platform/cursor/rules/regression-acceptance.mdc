@@ -1,0 +1,33 @@
+---
+description: Regression acceptance after a change — verify fix works AND nothing broke AND acceptance criteria still hold. Triggers on "verify the fix", "regression test", "did this break anything", "confirm no regression", "smoke test after change", "post-fix verification".
+globs: **/*.py,**/*.js,**/*.ts,**/*.tsx,**/*.jsx,**/*.java,**/*.go,**/*.rs,**/*.vue,**/*.kt,**/*.swift
+alwaysApply: false
+---
+# Regression Acceptance Skill
+
+Closed-loop verification **after** a change: change works AND nothing else broke AND acceptance criteria still hold. Distinct from first-time Acceptance Testing — this validates existing behavior survived the change.
+
+## Core Principle: Change Must Not Regress What Already Worked
+A fix that introduces a regression is a relocated bug. Verify on three axes: the change itself / blast radius / acceptance criteria.
+
+## Methodology
+1. **Carry forward**: the change + acceptance criteria (must still pass) + blast radius from Change Impact Analysis (defines what to re-test). No impact analysis → run it first
+2. **Verify the change**: reproduction case passes; new behavior matches contract; edge cases addressed
+3. **Must-run regression set** (blast radius): every test exercising changed code → green; for each must-update test failure → decide obsolete-assertion vs real regression
+4. **Smoke critical paths**: the bug path + crown-jewel flows (login/checkout/payment) + touched integration points
+5. **Re-verify acceptance criteria**: no previously-passing scenario may break; if one does → change wrong OR criteria need updating (route back to Requirement Analysis)
+6. **Decision**: ACCEPTED (merge) | REJECTED (loop back)
+
+## Distinguishing Real Regression vs Obsolete-Assertion (the key skill)
+- **Obsolete assertion** (update test): encoded OLD behavior intentionally changed; confirm via change's ADR/design → update test to new behavior
+- **Real regression** (change is wrong): asserts behavior that should NOT have changed → reject
+- **Uncertain**: never assume "test is wrong" — default to real regression, investigate (safety first)
+
+## Pitfalls
+- Treating any failing test as "test is wrong" — that's how regressions ship
+- Skipping smoke because "unit tests pass" — integration/path bugs hide between layers
+- Not re-running acceptance — original requirements silently stop holding
+- No impact analysis → guessed regression set → coverage gaps
+
+## Gate
+Merge/release only when: change verified + must-run green + smoke pass + no previously-passing acceptance scenario broken.

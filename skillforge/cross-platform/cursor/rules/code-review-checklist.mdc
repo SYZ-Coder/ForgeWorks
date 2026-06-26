@@ -1,0 +1,36 @@
+---
+description: Code review checklist with 5 quality patterns (adversarial verify, perspective-diverse, judge panel, loop-until-dry, completeness critic). Confidence scoring ≥80 only. High-signal findings, no false positives. Triggers when reviewing code, PRs, auditing quality.
+globs: **/*.py,**/*.js,**/*.ts,**/*.tsx,**/*.java,**/*.go,**/*.rs
+alwaysApply: false
+---
+# Code Review Checklist Skill
+
+High-signal findings only — false positives erode trust.
+
+## Five Quality Patterns
+
+1. **Adversarial verify**: spawn skeptics to REFUTE each finding. Default refuted if uncertain. Kill if majority refutes.
+2. **Perspective-diverse**: correctness / security / performance / reproducibility lenses — catches what redundancy misses.
+3. **Judge panel**: N independent approaches, score, synthesize winner + graft runner-up ideas. For wide solution spaces.
+4. **Loop-until-dry**: keep hunting until K rounds find nothing new. Dedup against `seen`, not `confirmed`.
+5. **Completeness critic**: final pass — what's missing? (unreviewed file, unverified claim, missing dimension)
+
+## Review Dimensions
+- **Correctness**: logic errors, null handling, error paths, edge cases, race conditions
+- **Security**: input validation, auth/authz, secrets, dangerous ops
+- **Quality**: DRY, single responsibility, naming, dead code, complexity
+- **Conventions**: project style (check CLAUDE.md/lint), naming, organization
+- **Tests**: new behavior tested? edge cases? error paths? meaningful assertions?
+
+## Confidence Scoring (only report ≥80)
+0: false positive | 25: maybe | 50: real but minor | 75: highly confident | 100: confirmed
+**Validate from diff alone** — don't speculate about context you can't see.
+
+## Do NOT report
+- Pre-existing issues (check git blame)
+- Pedantic nitpicks a senior engineer wouldn't flag
+- Issues a linter catches (don't run linter to verify)
+- Speculation you can't validate
+
+## Output (per finding)
+Severity (Critical/Major/Minor) | `file:line` | Issue | Impact | Fix

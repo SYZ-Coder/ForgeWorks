@@ -1,0 +1,45 @@
+---
+description: Integration testing strategy and methodology. Mock/fake/stub decisions, contract testing (Pact), testcontainers, test environment, multi-service data flow, dependency isolation. Triggers when testing interactions between services, modules, databases, APIs, or writing integration tests.
+globs: **/*integration*,**/integration/**,**/*.integration.*,docker-compose.yml,**/testcontainers/**
+alwaysApply: false
+---
+# Integration Testing Skill
+
+Integration tests verify components work together — distinct from unit tests (isolated logic).
+
+## Unit vs Integration vs E2E
+- **Unit**: single function (ms, isolated logic)
+- **Integration**: 2+ components together (100ms-s, component interaction/contracts)
+- **E2E**: full user journey (s-min, business outcome)
+
+## Methodology
+1. **Identify integration points**: service calls (REST/gRPC), DB, message queues, external APIs, shared state
+2. **Choose boundary**: narrow (component + direct deps) first, broaden as confidence grows
+3. **Dependency strategy** (per dependency):
+   - **Real**: own DB/queue (testcontainers) — catches schema/transaction bugs mocks miss
+   - **Mock**: external APIs you don't control — deterministic, fast
+   - **Fake**: in-memory implementation (sqlite) — light but realistic
+   - **Record/Replay**: capture real responses (VCR-style)
+
+## Contract Testing (Consumer-Driven)
+- Consumer records expectations → contract.json (Pact)
+- Provider verifies contract in CI → fails BEFORE deploy on breaking change
+- Solves: service B changes API → B's tests pass → A breaks in prod
+
+## Pitfalls (the #1 killer)
+- ❌ **Over-mocking** → tests pass but production breaks
+- ❌ Shared state between tests → flaky, order-dependent
+- ❌ Real external calls without timeout → slow/flaky
+- ❌ No cleanup → state pollution
+
+## Flakiness Prevention
+- Explicit timeouts (never wait forever)
+- Poll for async (`waitUntil` not `sleep(5)`)
+- Each test cleans up after itself
+- Randomize test order in CI
+
+## Output
+- Specify boundary + components involved
+- Recommend dependency strategy per component (real/mock/fake)
+- Address env setup, isolation, cleanup
+- Flag flakiness risks (timing, shared state, external calls)

@@ -1,0 +1,37 @@
+---
+description: Postmortem (blameless, 5 Whys) + tech debt registry (ID/location/type/severity/interest/principal/trigger/status). Triggers on "write a postmortem", "incident retrospective", "5 whys", "track tech debt", "log technical debt", "prioritize tech debt", "code smell inventory", "should we refactor this".
+globs: **/*.py,**/*.js,**/*.ts,**/*.tsx,**/*.jsx,**/*.java,**/*.go,**/*.rs,**/*.vue,**/*.kt,**/*.swift,**/*.md
+alwaysApply: false
+---
+# Postmortem & Tech Debt Skill
+
+Sink knowledge after the fact: (A) blameless postmortems so the same failure never repeats; (B) tech debt registry so debt is tracked/prioritized/paid deliberately, not accrued silently.
+
+## Core Principle: Learn Systemically, Track Debt Deliberately
+A bug fixed without a postmortem recurs. Debt without a registry compounds until it blocks velocity. **Blameless** = fix the system, not the person.
+
+## Part A: Blameless Postmortem
+**When**: production incident/rollback / bug reached users / regression slipped past Regression Acceptance / near-miss with real blast radius.
+
+**Methodology**:
+1. **Timeline** — factual, time-stamped (detection → triage → mitigation → resolution), no interpretation
+2. **Impact** — user/business blast radius
+3. **Root cause** (5 Whys) — ask "why" until a SYSTEMIC cause, not a person. ❌"dev typo" → ✅"no type-check/test caught it"
+4. **Contributing factors** — what stacked up (missing test? monitoring gap? rushed review?)
+5. **What went well** — detection fast? rollback worked? (reinforce)
+6. **Action items** — specific, owned, dated; each maps to a skill/stage that should have caught it (feeds back into SDLC)
+7. **Lessons** — one-sentence takeaways
+
+**Blameless rules**: describe WHAT + WHY the system allowed it, never WHO. "Human error" is never root cause — it's a symptom. Good action item changes the SYSTEM, not the person.
+
+## Part B: Tech Debt Registry
+**What counts as debt**: code smells/duplication/over-complexity / missing tests in critical paths / TODO/FIXME/HACK / outdated deps / stale docs / architectural drift.
+
+**Entry format**: ID / Location (file:line or module) / Type (code/test/design/docs/dependency/architecture) / Severity (Blocks-velocity/Risky/Cosmetic) / Interest (cost if unpaid) / Principal (effort to fix) / Trigger-to-pay / Status (open/planned/paid).
+
+**Prioritization** (score = interest × touch-proximity × criticality): ≥7 pay now / 4-6 plan into iteration / ≤3 pay opportunistically. Pay when touching that code (lowest cost) or blocking a feature (high interest). Don't pay: cosmetic+untouched, or rewrite-risk > benefit.
+
+## Anti-patterns
+- "Refactor everything" sprints — debt is paid opportunistically, not in bulk
+- Tracking debt without severity → everything equal → nothing paid
+- Silent workarounds (no tracked entry) → invisible compounding

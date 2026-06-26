@@ -1,0 +1,32 @@
+---
+description: Feature release go-live checklist — review + unit + acceptance + integration + edge + security in one trigger, SHIP/HOLD. Triggers on "release a feature", "ship this feature", "feature launch", "go-live checklist", "pre-release checks", "deliver this feature end-to-end".
+globs: **/*.py,**/*.js,**/*.ts,**/*.tsx,**/*.jsx,**/*.java,**/*.go,**/*.rs,**/*.vue,**/*.kt,**/*.swift
+alwaysApply: false
+---
+# Feature Release Pipeline
+
+Combined pipeline: walk a feature from dev-complete to production-ready. review → unit → acceptance → integration → edge cases → security. The complete go-live checklist. Superset of Pre-Merge Quality (adds unit/acceptance/integration).
+
+## Pipeline (ordered, dependent)
+1. **Code Review Checklist**: ≥80-confidence issues (correctness/null/logic/races/DRY/conventions/test coverage). Gate: resolve Critical before advancing
+2. **Test Strategy — unit**: design strategy + generate P0/P1 unit tests. Gate: line ≥80%, branch ≥70% for P0/P1
+3. **Acceptance Testing**: verify business requirements (Given/When/Then, user stories, BDD). Gate: all acceptance scenarios pass
+4. **Integration Testing**: service/component wiring, dependency strategy, contract tests. Gate: integration green, contracts verified
+5. **Edge Case Hunting**: boundary/exception gaps. Gate: P0 edge cases tested
+6. **Security Patterns**: 9 pattern pre-filters + OWASP (touches user input? auth? money?). Gate: no Critical/High findings
+
+## Go/No-Go Decision
+**SHIP** only if ALL gates pass:
+- No open Critical review issues
+- Unit coverage meets target
+- Acceptance scenarios pass
+- Integration green, contracts OK
+- P0 edge cases covered
+- No Critical/High security findings
+
+**HOLD** if any gate fails — report which stage blocked + what's needed.
+
+## Notes
+- Run on feature branch's full change scope (all commits)
+- For small features, some stages may be N/A — document explicitly
+- This pipeline is the superset — for just-pre-merge use lighter Pre-Merge Quality

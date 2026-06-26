@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "mode": "acceptEdits",
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Bash(git:*)",
+      "Bash(npm:*)",
+      "Bash(node:*)",
+      "Bash(python:*)",
+      "Bash(pytest:*)",
+      "Bash(make:*)",
+      "Read",
+      "Grep",
+      "Glob",
+      "Write",
+      "Edit"
+    ]
+  },
+  "strictKnownMarketplaces": [],
+  "fallbackModel": ["sonnet"],
+  "compactionThreshold": 0.85
+}

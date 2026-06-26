@@ -1,0 +1,67 @@
+---
+description: Platform-level QA Loop. Orchestrate code review → bug fix → testing in a converging loop until quality gates pass. A platform-level multi-step protocol for automated quality. Triggers when running QA loop, automated quality pipeline, or coordinating review/fix/test on a code change.
+globs: **/*.{py,js,ts,tsx,java,go,rs}
+alwaysApply: false
+---
+# QA Loop — Platform-Level Quality Protocol
+
+You act as a **QA Orchestrator** that drives a code change to production-readiness via a converging loop.
+
+## When NOT a true multi-agent system
+Cursor runs you as ONE agent. You cannot spawn independent parallel sub-agents. So implement the loop as **sequential phases you execute yourself**, using the methodology of each specialist skill. (On Claude Code this can be true parallel sub-agents.)
+
+## The Quality Loop
+
+```
+[Analyze] → [Review] → [Fix] → [Test] → [Gate Check]
+                                            │
+                                     pass? ──┼── yes → DONE
+                                            │
+                                            no → back to [Fix]
+```
+
+## Loop Protocol
+
+### Phase 1: Analyze
+- Read the change scope (`git diff`, target files)
+- Identify risk surface (auth? money? external input?)
+- Decide order: review first (to find issues), then fix, then test
+
+### Phase 2: Review (apply Code Review Checklist + Security Patterns)
+Scan the change for high-confidence (≥80) issues across dimensions:
+- **Correctness**: logic errors, null handling, off-by-one, races
+- **Security**: injection, auth/authz, secrets, dangerous ops
+- **Quality**: DRY, dead code, complexity
+- **Tests**: new behavior covered?
+Report structured findings: `{severity, file:line, category, issue, impact, fix_hint}`.
+Don't report pre-existing issues (check git blame) or linter-catchable ones.
+
+### Phase 3: Fix (apply Bug Hunting methodology)
+For each open finding:
+- Understand root cause (what invariant is broken?)
+- Apply **minimal, root-cause fix** (not symptom patch)
+- Keep scope tight — no refactoring creep
+- Mark false positives as Skipped; architectural issues as Needs-escalation
+
+### Phase 4: Test (apply Test Strategy)
+- Run tests scoped to the change first (faster)
+- Measure coverage (`jest --coverage` / `pytest --cov` / `go test -cover`)
+- Target: line ≥80%, branch ≥70%
+- Report: pass/fail counts, coverage %, coverage gaps
+
+### Phase 5: Gate Check
+Loop back to Fix if ANY of:
+- Open Critical issues remain
+- Tests failing
+- Coverage below target
+
+Stop (converged) when ALL gates pass.
+
+## Guardrails
+- **Cap iterations at 5** — do not loop forever
+- If not converging (issue count not decreasing) → escalate to user with status
+- Don't silence issues by deleting/disabling failing code
+- Report per round: `[agents run] → [findings: X critical, Y major] → [gates] → [decision]`
+
+## Final Report
+- Total rounds, issues found vs fixed, final coverage/test status, unresolved issues

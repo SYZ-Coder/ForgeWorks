@@ -1,0 +1,42 @@
+# Minimal packaging for LoopEngine (开箱即用产品).
+# 也可仅用 `pip install -r requirements.txt` + 直接 `python run.py` 运行, 不强制打包.
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loop-engine"
+version = "0.1.0"
+description = "LoopEngine - 开箱即用的研发质量闭环产品 (审查→修复→测试→门禁, 自动收敛)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "ForgeWorks Contributors"}]
+keywords = ["ai", "llm", "agent", "code-review", "qa", "automation", "loop"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.30"]
+openai = ["openai>=1.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+loop-engine = "run:main"
+
+[tool.setuptools]
+py-modules = ["qa_loop", "fallback_chain", "run"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

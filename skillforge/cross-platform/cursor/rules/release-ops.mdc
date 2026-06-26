@@ -1,0 +1,34 @@
+---
+description: Release operations — staged rollout, rollback plan (decided before deploy), monitoring (golden signals), post-deploy health verification, changelog. Triggers on "deploy this", "release to production", "rollout", "canary", "rollback plan", "go-live", "ship to prod".
+globs: **/*.yaml,**/*.yml,**/*.md
+alwaysApply: false
+---
+# Release Ops Skill
+
+Operational half of shipping: from "code passed Feature Release" to "live in prod and verified healthy". Feature Release answers "can we ship?" — this answers "how to ship safely + know it's healthy after".
+
+## Core Principle: Ship Safely, Verify Alive, Plan to Undo
+Every release needs: staged rollout (not big-bang) + post-deploy health verification (golden signals) + rollback plan decided BEFORE deploy. Can't roll back → can't safely ship.
+
+## Methodology
+1. **Pre-deploy readiness**: Feature Release SHIP + Regression ACCEPTED + Change Impact risk score/consumers
+2. **Rollback plan** (decide BEFORE deploy): how to undo / is it reversible / trigger threshold (metric, not "feels bad") / who has authority. No clean rollback → don't ship or use feature flag
+3. **Staged rollout**: feature flag (safest, instant toggle) / canary (1→10→50→100%) / staged ring / blue-green / big-bang (avoid). Define hold gates between stages
+4. **Monitoring before traffic**: golden signals instrumented + alerts at rollback thresholds + on-call aware. Monitoring not ready → deploy blocked
+5. **Deploy** per strategy; check gates between stages; fail → pause/rollback
+6. **Post-deploy health**: latency / errors / traffic / saturation + **business KPIs** (servers green but conversions dropped = incident); smoke critical paths; verify acceptance in prod where feasible
+7. **Rollback decision** if unhealthy (error/latency/KPI thresholds) → execute pre-decided plan → verify → post-mortem
+8. **Communicate**: notify consumers; publish changelog; schedule post-mortem if rolled back
+
+## Golden Signals
+Latency (no degradation) / Errors (normal band) / Traffic (reaching new code) / Saturation (CPU/mem/conn) + Business KPIs (conversions/success rate)
+
+## Mobile (Android/iOS)
+Cannot un-ship a version → feature flags become PRIMARY rollback lever (not hotfix). Play staged rollout / iOS phased release / TestFlight. 3-tier rollback: feature flag (instant) → halt rollout → hotfix build (days). High-risk change with no feature flag → don't release. Watch crash%/ANR over 72h (mobile issues surface over days).
+
+## Pitfalls
+- Big-bang without rollback plan — "deployed and prayed"
+- Deciding rollback criteria during incident
+- Deploying without monitoring ready
+- Ignoring business KPIs (only infra)
+- Treating "deployed" as "done" — post-deploy verification is the actual completion

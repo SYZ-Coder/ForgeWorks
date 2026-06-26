@@ -1,0 +1,40 @@
+---
+description: Test strategy and generation. Unit/integration/property/e2e patterns, P0-P3 priority matrix, coverage targets (80% line / 70% branch), and coverage improvement strategies. Triggers when writing tests, planning test strategy, or improving coverage.
+globs: **/*.test.*,**/*.spec.*,**/test/**,**/tests/**,**/__tests__/**,**/conftest.py,**/*_test.go
+alwaysApply: false
+---
+# Test Strategy Skill
+
+Design strategy BEFORE writing tests — strategy prevents gaps.
+
+## Methodology
+1. **Target analysis**: public interfaces, classify (pure/stateful/async/IO), map input domains
+2. **Category selection**: unit / integration / property / edge-case / error-path
+3. **Priority**: P0 critical paths | P1 common scenarios | P2 edge/error | P3 defensive
+4. **Coverage targets**: line ≥80% (P0/P1), branch ≥70%, cover all critical paths. Don't chase 100%.
+
+## Test Patterns
+- **Unit**: happy path, error path, boundary (min/max/zero/empty), type variations
+- **Stateful**: initial state, transitions, invalid transitions, recovery
+- **Async**: resolution, rejection, timeout, concurrency, cancellation
+- **API**: request validation, response schema, error codes, auth, rate limit, idempotency
+- **Property**: roundtrip `f(f_inv(x))==x`, commutativity, associativity, idempotency, monotonicity
+- **AAA**: Arrange-Act-Assert, ONE behavior per test, name = `should_<result>_when_<condition>`
+
+## Coverage Strategies
+1. **Gap-fill**: report → fill each gap → re-run (existing tests, low coverage)
+2. **Priority-driven**: 100% P0 first, then P1≥80% (new modules)
+3. **Error-path-first**: exceptions → success → edge (critical systems)
+4. **Dependency-driven**: leaf → up → integration (large codebases)
+
+## Tools
+- JS/TS: `jest --coverage` / `nyc`
+- Python: `pytest --cov` / `coverage`
+- Java: `mvn jacoco:report`
+- Go: `go test -cover ./...`
+- Rust: `cargo tarpaulin`
+
+## Output
+- Specify test file location + naming convention
+- Priority (P0-P3) per scenario
+- Concrete scenarios, not vague "test this"

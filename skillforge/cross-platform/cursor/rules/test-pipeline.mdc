@@ -1,0 +1,28 @@
+---
+description: Full test pyramid in dependency order — strategy → unit → acceptance → integration → edge. Triggers on "run full tests", "complete testing", "test pipeline", "test this feature end-to-end", "comprehensive testing".
+globs: **/*.py,**/*.js,**/*.ts,**/*.tsx,**/*.jsx,**/*.java,**/*.go,**/*.rs,**/*.vue,**/*.kt,**/*.swift
+alwaysApply: false
+---
+# Test Pipeline
+
+Combined pipeline: design and run the full test pyramid in dependency order. One trigger walks strategy → unit → acceptance → integration → edge cases.
+
+## Pipeline (ordered, dependent)
+1. **Test Strategy**: classify target, select categories (unit/integration/property/edge/error), assign P0-P3, set coverage targets (line ≥80%, branch ≥70%). Gate: user confirms strategy before generation
+2. **Unit tests** (from P0/P1): generate + run, measure coverage
+3. **Acceptance Testing**: extract Given/When/Then, map user stories/flows, generate BDD .feature
+4. **Integration Testing**: dependency strategy (real/mock/fake per dep), contract tests (consumer-driven), testcontainers/compose for real deps
+5. **Edge Case Hunting**: boundary/exception gaps not covered (numeric/string/concurrency/state/environment)
+
+## Quality Gate (done decision)
+COMPLETE only when ALL:
+- Strategy confirmed (stage 1)
+- Unit coverage meets target (stage 2)
+- Acceptance scenarios pass (stage 3)
+- Integration green, contracts verified (stage 4)
+- Edge gaps tested or documented as accepted (stage 5)
+
+## Notes
+- Stage 1 must run first — never skip strategy
+- If a stage fails its gate, fix before advancing
+- For pure functions, stage 4 may be N/A — document explicitly

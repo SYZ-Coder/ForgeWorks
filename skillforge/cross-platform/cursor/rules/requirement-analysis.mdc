@@ -1,0 +1,28 @@
+---
+description: Requirement analysis before design/coding — INVEST decomposition, ambiguity hunting, acceptance criteria upfront (Given/When/Then), impact scope, DoD. Triggers on "analyze requirement", "break down requirement", "clarify requirements", "acceptance criteria upfront", "INVEST", "definition of done".
+globs: **/*.md,**/*.txt,**/*.feature
+alwaysApply: false
+---
+# Requirement Analysis Skill
+
+Analyze/decompose a requirement **before** design or code. Eliminate "built the wrong thing" by surfacing ambiguity and defining acceptance criteria upfront.
+
+## Core Principle: Clarify Before Build
+Cost compounds: 1× at requirement, 10× at design, 100× after release. Find everything ambiguous NOW.
+
+## Methodology
+1. **Restate** in your own words (who/what/why). Can't restate cleanly = ambiguous → flag
+2. **INVEST** stories: Independent, Negotiable, Valuable, Estimable, Small, Testable
+3. **Ambiguity hunt** → clarification backlog (what's NOT stated: edges, assumptions, non-functional, out-of-scope). Never guess — list as a question
+4. **Acceptance criteria upfront** (Given/When/Then) before design, not after coding — covers happy + failure paths, must be concrete/testable
+5. **Impact scope**: what modules/deps/downstream consumers does this touch?
+6. **DoD**: explicit "done" checklist (criteria met, tests pass, docs updated, no open clarifications)
+
+## Pitfalls
+- Accepting vague requirements ("fast", "works correctly") — force concrete
+- Designing here — this is WHAT/WHY, not HOW
+- Skipping clarification — silent guessing = most expensive bugs
+- Writing acceptance after coding — biases toward what was built
+
+## Gate
+READY FOR DESIGN only when all critical clarifications resolved + acceptance criteria written + DoD defined.

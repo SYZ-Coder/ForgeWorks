@@ -1,0 +1,64 @@
+---
+description: Acceptance testing and business requirement validation. BDD/Gherkin (Given-When-Then), user stories, acceptance criteria, example mapping. Triggers when verifying software against business needs, product requirements, user stories, or writing functional/acceptance tests.
+globs: **/*.feature,**/features/**,**/acceptance/**,**/e2e/**,**/spec/**
+alwaysApply: false
+---
+# Acceptance Testing Skill
+
+Validate software against **business requirements** — does it do what the customer needs? (Distinct from technical tests.)
+
+## Core Principle: Business-Driven
+- Written in business language, not code jargon
+- Map directly to user stories / requirements
+- Answer: "Does this meet the business need?"
+- Serve as living specification
+
+## Methodology
+1. **Extract acceptance criteria** from requirements: Given / When / Then
+2. **Define user stories**: As a <role>, I want <capability>, so that <value>
+3. **Choose format**: BDD Gherkin / Spec-by-Example / Checklist / Example Mapping
+4. **Map business flows** end-to-end: Order → Pay → Ship → Refund (not single functions)
+
+## BDD / Gherkin Pattern
+```gherkin
+Feature: Payment Refund
+  Scenario: Full refund within 30 days
+    Given an order placed 20 days ago, fully paid
+    When customer requests full refund
+    Then refund equals order total
+    And order status becomes "refunded"
+    And customer receives confirmation email
+
+  Scenario: Refund after 30 days rejected
+    Given an order placed 45 days ago
+    When customer requests refund
+    Then request rejected with "refund period expired"
+```
+
+## Good vs Bad Criteria
+- ❌ "Test the refund function" / "verify it works" / "check API returns 200"
+- ✅ "Full refund within 30 days" / "rejected with clear error after 30 days" / "email confirmation sent"
+
+## BDD Frameworks by Language
+- JS/TS: Cucumber.js (`features/`)
+- Python: Behave / pytest-bdd (`features/`)
+- Java/Kotlin: Cucumber-JVM
+- Ruby: Cucumber
+- .NET: SpecFlow
+
+## Example Mapping (before Gherkin)
+- **Story** + **Rules** + **Examples** + **Questions**
+- Discover criteria with stakeholders before writing formal tests
+
+## Checklist Before Complete
+- [ ] Every requirement has acceptance test(s)
+- [ ] Given/When/Then in business language
+- [ ] Happy + error + boundary paths covered
+- [ ] Concrete examples (not "works")
+- [ ] Business stakeholder reviewed
+
+## Output
+- Map each test to a business requirement
+- Use Given/When/Then in business language
+- Cover happy path + business-relevant errors
+- Make criteria concrete and testable

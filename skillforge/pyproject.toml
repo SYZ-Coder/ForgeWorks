@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillforge"
+version = "0.1.0"
+description = "企业通用化AI编程能力框架 - 将Claude Code架构模式抽离为独立运行时"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "SkillForge Team"},
+]
+keywords = ["ai", "agent", "llm", "framework", "automation", "code-assistant"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Software Development :: Libraries",
+]
+
+dependencies = [
+    # 核心无外部依赖 - 纯标准库实现
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+]
+anthropic = [
+    "anthropic>=0.30",
+]
+openai = [
+    "openai>=1.0",
+]
+
+[project.scripts]
+skillforge = "skillforge.src.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["skillforge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

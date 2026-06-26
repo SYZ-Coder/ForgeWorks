@@ -1,0 +1,16 @@
+# LoopEngine runtime dependencies
+# 核心: 零外部硬依赖 (纯标准库实现). 以下为可选但推荐.
+
+# YAML 解析完整 qa-loop.yaml (嵌套结构 / agent_models). 未装则降级为简单解析,
+# 仅识别 max_iterations / line_pct_min / branch_pct_min 三项.
+pyyaml>=6.0
+
+# ---- 模型 SDK (按 agent_models 里配置的 provider 二选一/都装) ----
+# provider=anthropic, 或中转代理 base_url 不带 /v1 时也走 anthropic 协议
+anthropic>=0.30
+
+# provider=openai / custom, 或中转代理 base_url 带 /v1 (one-api / litellm / 企业网关)
+openai>=1.0
+
+# ---- 测试 ----
+pytest>=7.0

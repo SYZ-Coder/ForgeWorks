@@ -1,0 +1,43 @@
+---
+name: Bug report
+about: Report a problem with loop-engine or skillforge
+title: "[bug] "
+labels: bug
+---
+
+## Which project
+- [ ] loop-engine
+- [ ] skillforge
+- [ ] cross-platform adapter
+- [ ] docs
+
+## Summary
+<!-- One-line description -->
+
+## Reproduce
+```bash
+# Exact command(s) you ran
+cd loop-engine
+python run.py ...
+```
+
+**Exit code:** <!-- 0 / 1 / 2 -->
+
+**Config:** <!-- provider/model, relay base_url (redact key), relevant yaml sections -->
+
+## Expected vs actual
+- Expected:
+- Actual (logs/errors):
+
+## Environment
+- OS:
+- Python:
+- pyyaml installed? (y/n):
+- provider / model:
+- dry_run or --no-dry-run:
+
+## Is it a real path or a reference/placeholder?
+<!-- e.g. fallback_chain._default_call, prompt-hook, compaction._summarize are reference impls -->
+
+## Model output (if relevant)
+<!-- Paste the finding/fix JSON the agent produced. Redact secrets. -->

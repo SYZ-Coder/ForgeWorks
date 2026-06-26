@@ -1,0 +1,33 @@
+---
+description: Contract-first API design, data model, ADRs, adversarial design review. Triggers on "design the solution", "API design", "data model", "architecture decision", "ADR", "contract-first", "OpenAPI", "review this design".
+globs: **/*.yaml,**/*.yml,**/*.json,**/*.md
+alwaysApply: false
+---
+# Design & API Design Skill
+
+Design the solution **before** code. Decide "how" once, review adversarially, avoid rewriting during implementation.
+
+## Core Principle: Contract-First, Decision-Recorded
+Define interface contract first (consumers can build against it immediately); write down WHY each decision (ADR); review design adversarially before code exists.
+
+## Methodology
+1. **Restate problem** (carry forward acceptance criteria + impact scope from Requirement Analysis)
+2. **Contract-first API**: endpoints, request/response schemas, **error catalog** (code/message/when), idempotency, versioning → emit OpenAPI/JSON Schema
+3. **Data model**: entities, indexes (query-driven), constraints, migration (backward-compatible? rollback?), data lifecycle/PII
+4. **ADR** per non-trivial decision: Context / Options / Decision / Consequences
+5. **Adversarial review** (reuse Code Review patterns on the design): correctness / failure / scale / change / security lenses
+
+## Design Smells (reject if present)
+- No error contract (integrations break at errors)
+- Breaking change with no migration path
+- Tight coupling (one change forces unrelated consumer changes)
+- Hidden state/side effects not in contract
+- Premature optimization without measured need
+- Real decision with alternatives but no ADR
+
+## Gate
+DESIGN APPROVED only when: contract satisfies all acceptance criteria + error catalog complete + migration/rollback path defined + adversarial review passed.
+
+## Notes
+- For breaking changes, migration plan is mandatory (expand-then-contract)
+- API contract doubles as seed for Integration Testing's consumer-driven contracts

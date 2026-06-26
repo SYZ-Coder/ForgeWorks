@@ -1,0 +1,29 @@
+---
+description: Full SDLC orchestrator — walk a feature from requirement to production in one trigger. Requirement → Design → Implementation → Pre-Merge → Test Pipeline → Bug Resolution (if needed) → Regression → Release Ops. SHIP-TO-PROD. Triggers on "take this from requirement to production", "full lifecycle", "end to end", "ship this feature completely", "from spec to prod".
+globs: **/*.py,**/*.js,**/*.ts,**/*.tsx,**/*.jsx,**/*.java,**/*.go,**/*.rs,**/*.vue,**/*.kt,**/*.swift,**/*.md
+alwaysApply: false
+---
+# SDLC Orchestrator Skill
+
+Combined master pipeline: walk a feature from raw requirement to production release in one trigger. Superset of every other pipeline. One trigger, one SHIP-TO-PROD answer.
+
+## Pipeline (ordered, dependent)
+1. **Requirement Analysis** — What & Why: decompose, surface ambiguity, acceptance criteria upfront. Gate: clarifications resolved, criteria written
+2. **Design & API Design** — How: contract-first API + data model + ADRs + adversarial review. Gate: DESIGN APPROVED, contract satisfies all acceptance criteria
+3. **Implementation Guide** — Build: TDD red-green-refactor, implement to contract, small commits. Gate: every criterion has passing test, contract exact, lint clean
+4. **Pre-Merge Quality** — Review gate: review diff → edge hunt → security. Gate: no Critical, no High security, P0 edges covered
+5. **Test Pipeline** — Full pyramid: strategy → unit → acceptance → integration → edge. Gate: coverage met, acceptance pass, integration green, edges covered
+5b. **Bug Resolution** (conditional loop): when stages 4/5 find a bug — locate → fix → review → verify, per Bug Resolution's dynamic iteration policy (continue only while converging; soft ceiling 5), then return to the stage that found it
+6. **Regression Acceptance** — Nothing broke: change works + blast radius clean + acceptance still hold. Gate: ACCEPTED, no regressions
+7. **Release Ops** — Ship safely: staged rollout + monitoring + post-deploy health + rollback plan. Gate: RELEASED, golden signals stable, KPIs on track
+
+## Shared Undercurrent: Change Impact Analysis
+At every code-touching stage (3,4,5,6,7): provides must-run test set / blast radius / consumers-to-notify + risk score. Run once after stage 3, refresh as scope grows.
+
+## Ship-to-Prod Decision
+**SHIP TO PROD** only when ALL stages pass their gates. **HOLD** if any fails — report blocked stage + reason.
+
+## Notes
+- Superset — for a partial need, invoke the specific skill (e.g., just-pre-merge → Pre-Merge Quality)
+- Small changes: some stages may be N/A — document explicitly (one-sentence reason) or run it
+- Bug Resolution (5b) conditional — only when defects surface

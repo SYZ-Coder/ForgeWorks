@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "mode": "default",
+    "ask": ["Bash"]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": ["git", "ls", "pwd"],
+    "network": {
+      "allowLocalBinding": false,
+      "allowAllUnixSockets": false,
+      "allowedDomains": [],
+      "deniedDomains": ["evil.com", "malware.net"]
+    }
+  },
+  "allowManagedPermissionRulesOnly": true
+}

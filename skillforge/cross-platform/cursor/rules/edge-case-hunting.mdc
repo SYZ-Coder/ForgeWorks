@@ -1,0 +1,27 @@
+---
+description: Edge case hunting. Boundary values, race conditions, concurrency, environmental conditions, hidden assumptions. Triggers when checking for missing test scenarios, boundary conditions, "what could go wrong", stress testing.
+globs: **/*.test.*,**/*.spec.*,**/*.py,**/*.ts,**/*.tsx,**/*.java,**/*.go
+alwaysApply: false
+---
+# Edge Case Hunting Skill
+
+Be thorough, be skeptical, never let an unusual scenario slip through.
+
+## Hunting Categories
+
+**Boundary**: 0/empty/null/undefined, max/min, negative, overflow/underflow, off-by-one, Unicode/emoji, very-large (DoS)
+**State transition**: before/after boundaries, concurrent modification, interrupted (partial state), circular deps, re-entrancy
+**Environmental**: timing/timeouts/race, scale/large-input/concurrent, locale/timezone/encoding, platform/OS, network (partition/latency/loss/dup), resource limits (disk full/OOM/fd)
+**Hidden assumptions**: input format/structure, external service behavior, ordering/sequence, resource availability, concurrency model
+
+## Numeric Edge Cases Checklist
+0, 1, -1, INT_MAX/MIN, negative-where-positive, NaN/Infinity/-0.0, denormals, division-by-zero, integer overflow on `*`/`+`
+
+## String/Collection
+empty, single, null-vs-empty, whitespace-only, Unicode (combining/surrogate/RTL/emoji/zero-width), very-long (DoS), duplicates, sorted-vs-reverse
+
+## Concurrency
+two writers, torn read, double-invoke (idempotency), cancellation cleanup, deadlock (lock ordering), distributed-commit timeout
+
+## Output (per finding)
+- Scenario | Current Coverage (Yes/No/Partial) | Impact (crash/wrong/data-loss/DoS) | Test Suggestion | Priority (P0 crash/P1 wrong/P2 minor)

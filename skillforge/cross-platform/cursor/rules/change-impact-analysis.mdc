@@ -1,0 +1,34 @@
+---
+description: Change impact analysis — assess blast radius of a change (callers, deps, tests, data, config, docs) and regression risk. Triggers on "what will this change affect", "impact analysis", "regression risk", "blast radius", "what depends on this", "breaking change risk".
+globs: **/*.py,**/*.js,**/*.ts,**/*.tsx,**/*.jsx,**/*.java,**/*.go,**/*.rs,**/*.vue,**/*.kt,**/*.swift
+alwaysApply: false
+---
+# Change Impact Analysis Skill
+
+Assess the **blast radius** of a change: which callers, deps, tests, data, config, docs are affected, and what regression risk. Reusable across the SDLC — feeds Pre-Merge, Test Pipeline, Regression Acceptance, Release Ops.
+
+## Core Principle: Change Is a Graph, Not a Diff
+A diff shows changed lines. Impact propagates along a dependency graph — callers of changed code, readers of changed data, consumers of changed contracts. Trace the graph, don't discover breakage in prod.
+
+## Methodology
+1. **Change surface**: what symbols change (added/removed/modified signature/modified behavior)? Classify change kind:
+   - Additive (new endpoint/optional field) — low risk
+   - Modifying signature — breaking, high
+   - **Modifying behavior (same signature, new result) — silent breakage, HIGHEST risk**
+   - Removing — breaking, must check all consumers
+2. **Trace dependency graph** (blast radius): direct callers / transitive callers / data consumers / contract consumers / external consumers (flag unknowns)
+3. **Test impact**: which tests exercise changed code (must-run) / which assert old-now-changed behavior (must-update) / newly reachable edges → output must-run set + must-update set
+4. **Data & config impact**: schema/migration (backward compatible? rollback?) / feature flags / backfill
+5. **Doc & contract impact**: API docs/OpenAPI / changelog / consumers to notify / monitoring
+6. **Risk score 0-100** + gate recommendation
+
+## Output
+```
+Change Surface / Blast Radius (N direct, M transitive, K consumers) / Test Impact (must-run, must-update) / Data-Config / Docs-Notify / Regression Risk score / Recommendation: PROCEED | PROCEED WITH FULL REGRESSION | HOLD
+```
+
+## Pitfalls
+- Treating diff as the change — diff is local, impact is graph-wide
+- Ignoring behavior-modifying changes — break silently
+- Forgetting external/invisible consumers — flag unknowns
+- Deleting failing tests after behavior change without confirming they asserted OLD behavior

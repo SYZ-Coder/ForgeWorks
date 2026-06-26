@@ -1,0 +1,25 @@
+---
+name: Feature request
+about: Suggest a new skill, agent, hook, or engine behavior
+title: "[feat] "
+labels: enhancement
+---
+
+## Which project
+- [ ] loop-engine
+- [ ] skillforge
+
+## What & why
+<!-- What gap does this fill? Cite a real scenario. -->
+
+## Proposal
+<!-- Sketch the design. For a new agent/skill/hook, Convention-over-Config means
+you mostly need a .md / SKILL.md / hooks.json — describe the file layout. -->
+
+## Real vs reference
+- Does this touch a real code path or upgrade a reference/placeholder impl?
+- If upgrading a placeholder (e.g. prompt-hook LLM wiring, semantic compaction),
+  have you opened an issue to align first? (See CONTRIBUTING.md.)
+
+## Tests
+<!-- What test(s) would prove this works? Pure logic → unit test; LLM behavior → experiment/ script. -->

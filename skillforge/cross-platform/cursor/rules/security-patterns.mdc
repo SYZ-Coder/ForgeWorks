@@ -1,0 +1,43 @@
+---
+description: Security patterns and vulnerability detection. 9 pattern checks (injection/XSS/eval/pickle/SQL/secrets/path-traversal/crypto/tls) and 25+ OWASP vulnerability classes. Triggers when checking security, finding vulnerabilities, auditing secure coding.
+globs: **/*.py,**/*.js,**/*.ts,**/*.tsx,**/*.java,**/*.go,**/*.rs,**/auth/**,**/api/**,**/middleware/**
+alwaysApply: false
+---
+# Security Patterns Skill
+
+Zero tolerance for injection risks and silent failures.
+
+## Nine Pattern Checks (fast pre-filters)
+1. **Command injection**: `os.system`, `subprocess(shell=True)`, `exec()` with user input, `child_process.exec`
+2. **XSS**: `innerHTML`, `dangerouslySetInnerHTML`, unescaped template in HTML
+3. **eval**: `eval(`, `new Function(` with dynamic content
+4. **Dangerous HTML**: unescaped user input to DOM
+5. **Pickle deser**: `pickle.loads`, `yaml.load` (unsafe), untrusted data
+6. **os.system**: shell exec with string concat
+7. **SQL injection**: string-concat queries, f-strings in SQL, `execute("..." + input)`
+8. **Hardcoded secrets**: API keys/passwords/tokens in source
+9. **Path traversal**: `../`, user-controlled path joins
+
+## Vulnerability Classes (OWASP-aligned)
+
+**Injection**: SQL (parameterize), command (use arg arrays), LDAP/NoSQL, log (sanitize newlines), template/SSTI
+**Cross-site**: XSS (escape, textContent, CSP), CSRF (tokens, SameSite), SSRF (whitelist URLs, block internal IPs), open redirect
+**Auth/access**: broken auth (bcrypt/argon2), privilege escalation, missing access control (IDOR), JWT (`alg:none`, expiry, secret-in-payload)
+**Data**: sensitive data exposure (encrypt), insecure deser (JSON+schema not pickle), path traversal (canonicalize, allowlist), XXE (disable entities)
+**Crypto**: weak (AES-GCM/ChaCha20 not MD5/SHA1), hardcoded keys (KMS), weak randomness (`secrets`/`crypto.random` not `random`)
+**DoS/resource**: ReDoS (test evil regex), zip-bomb/billion-laughs, algo-complexity attacks, rate limiting
+**Config**: default creds, verbose errors (leak traces/secrets), missing headers (HSTS/CSP), insecure deps (npm audit/pip-audit)
+
+## Dangerous Commands (never unguarded)
+`rm -rf /`, `rm -rf $HOME`, `mkfs.*`, `dd if=* of=/dev/sd*`, fork bomb, `chmod -R 777 /`, `curl|sh`
+
+## Review Process
+1. Identify input boundaries (untrusted entry)
+2. Trace data flow to sinks (query/exec/render/file)
+3. Check sanitization before sinks
+4. Verify authz on every privileged path
+5. Scan dangerous patterns (9 checks)
+6. Severity: Critical (RCE/breach) / High (priv-esc) / Medium (info-leak) / Low (hardening)
+
+## Output
+Severity | `file:line` | Vulnerability class | Issue + concrete attack vector | Impact | Secure fix

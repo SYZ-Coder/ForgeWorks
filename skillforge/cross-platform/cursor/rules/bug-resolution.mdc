@@ -1,0 +1,44 @@
+---
+description: Bug resolution closed loop — locate root cause → fix → review the fix → verify. Eliminates "patch the symptom". Triggers on "fix this bug completely", "bug resolution", "root cause and fix", "investigate and resolve", "end-to-end bug fix".
+globs: **/*.py,**/*.js,**/*.ts,**/*.tsx,**/*.jsx,**/*.java,**/*.go,**/*.rs,**/*.vue,**/*.kt,**/*.swift
+alwaysApply: false
+---
+# Bug Resolution Pipeline
+
+Combined pipeline: locate root cause → fix → review the fix → verify. Forces the full closed loop so the fix addresses all triggers and introduces no regression.
+
+## Pipeline (ordered, dependent)
+1. **Bug Hunting — locate root cause**: reproduce, trace reverse call chain + data flow, root cause (what invariant broken?), find ALL edge cases/hidden triggers. Gate: confidence ≥80 before fixing
+2. **Fix root cause** (minimal, targeted): addresses ALL triggers from stage 1; fix root cause not symptom; minimal, no refactor creep; isolated scope (worktree if concurrent)
+3. **Code Review Checklist — review the fix**: review the DIFF (not whole file) — breaks existing behavior? missed edges? minimal + correct? Gate: no Critical review findings
+4. **Test Strategy — verify + regression**: run relevant tests + add reproduction test + add tests for ALL edge cases + regression check (dependents). Gate: all pass, no regressions
+
+## Closed-Loop Decision
+RESOLVED only when ALL gates pass:
+- Stage 1: confidence ≥80
+- Stage 2: patch addresses all edge cases
+- Stage 3: no Critical review findings
+- Stage 4: tests pass, no regressions
+
+Any gate fails → loop back to the appropriate stage.
+
+## Iteration Policy (dynamic, replaces hard 3-cap)
+Continue looping only while **converging** — judged from 3 signals per iteration:
+1. **Root-cause confidence trajectory** (Stage 1): rising toward ≥80? Stuck/dropping → stop
+2. **Regression convergence** (Stage 4): shrinking? New regressions each round → stop (fix fighting itself)
+3. **New Criticals** (Stage 3): fix introduces new Critical → wrong approach, stop (not "more iterations")
+
+| Signal | Action |
+|--------|--------|
+| Confidence rising + regressions shrinking + no new Critical | Continue |
+| Confidence ≥80 + clean review + tests green | RESOLVED (exit) |
+| Confidence stuck <80 after 2 iters | STOP — gather evidence / escalate |
+| New Critical each iter | STOP — route to root-cause/Design, don't keep patching |
+| Regressions not shrinking across 2 iters | STOP — escalate |
+
+**Soft ceiling: 5 iterations** — true backstop. Reach 5 without RESOLVED → escalate regardless of trends. Escalate ≠ fail: report which signal + what to revisit. A 1-iter simple bug exits fast; a hard bug runs longer IF converging.
+
+## Notes
+- Never skip Stage 1 — fixing without root cause = symptom patch
+- Stage 3 reviews the fix DIFF specifically, not unrelated code
+- Confidence <80 at Stage 1 → don't proceed, gather more evidence

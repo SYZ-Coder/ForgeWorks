@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": ["WebFetch", "WebSearch"],
+    "ask": ["Bash", "Edit", "Write"]
+  },
+  "allowManagedPermissionRulesOnly": true,
+  "allowManagedHooksOnly": true,
+  "strictKnownMarketplaces": ["internal-registry.company.com"],
+  "enforceAvailableModels": ["claude-sonnet-4-6", "claude-haiku-4-5"],
+  "allowedMcpServers": ["internal-tools"],
+  "deniedMcpServers": ["external-untrusted"],
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "allowLocalBinding": false,
+      "allowedDomains": ["api.company.internal"],
+      "deniedDomains": []
+    }
+  }
+}

@@ -1,0 +1,36 @@
+---
+description: Bug hunting methodology, common bug patterns (null/race/memory/logic/error-handling), and root cause analysis. Triggers when debugging, fixing bugs, tracing errors, or investigating unexpected behavior.
+globs: **/*.py,**/*.js,**/*.ts,**/*.tsx,**/*.jsx,**/*.java,**/*.go,**/*.rs,**/*.c,**/*.cpp
+alwaysApply: false
+---
+# Bug Hunting Skill
+
+Systematic methodology: reproduce → trace → root-cause → fix → verify.
+
+## Methodology
+1. **Reproduce**: exact error + conditions + confirm reproducibility
+2. **Trace**: reverse call chain from error point, trace data flow, map all trigger paths
+3. **Root cause**: what invariant is broken? Confidence 0-100. Find ALL edge cases.
+4. **Fix the root cause**, not the symptom — minimal and targeted
+5. **Verify**: run tests, check regressions, confirm all triggers addressed
+
+## Common Bug Patterns
+
+**Null/Undefined**: dereference, uninitialized, unchecked None return, `?.` overuse
+**Race conditions**: shared mutation, check-then-act (TOCTOU), deadlock, stale read, lost update
+**Memory/resource**: leak, exhaustion, unbounded growth, double-free, use-after-free
+**Logic**: wrong comparison (`=`vs`==`), off-by-one, boolean inversion, missing break, precedence, integer division
+**Error handling**: empty catch, catch-too-broad, swallowed error, unjustified fallback, mock-in-prod
+**Input validation**: missing checks, injection, type confusion, encoding, path traversal
+**State**: drift, orphan, stale, partial, circular
+**API**: unexpected response, timeout unhandled, retry-without-limit, order assumption, missing idempotency
+**Numeric**: float equality, accumulated error, NaN, overflow, currency-as-float
+
+## Confidence Scoring
+- 0: speculative | 50: possible but unverified | 80: strong evidence | 100: demonstrable
+**Fix only if confidence ≥ 80.**
+
+## Output
+- Always `file:line` references
+- Severity: Critical (crash/data loss) / Major (wrong behavior) / Minor (edge)
+- Suggest minimal targeted fix addressing the root cause

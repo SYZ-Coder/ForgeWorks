@@ -1,0 +1,38 @@
+---
+description: Pre-merge quality pipeline — review + edge hunt + security in one trigger, with PASS/BLOCK gate. Triggers on "review before merge", "pre-merge check", "quality gate", "before I merge this PR", "ready to merge", "final check before commit".
+globs: **/*.py,**/*.js,**/*.ts,**/*.tsx,**/*.jsx,**/*.java,**/*.go,**/*.rs,**/*.vue,**/*.kt,**/*.swift
+alwaysApply: false
+---
+# Pre-Merge Quality Pipeline
+
+Combined pipeline: Code Review → Edge Case Hunting → Security Patterns, on a code change before merging. One trigger walks the full chain. Lighter than Feature Release; finding only (no auto-fix unless --fix).
+
+## Pipeline (ordered, dependent)
+1. **Code Review Checklist**: find ≥80-confidence issues in diff (correctness/null/logic/races/DRY/dead code). Gate: list all Critical before proceeding
+2. **Edge Case Hunting** (depends on stage 1 risk surface): boundary/exception gaps on changed code (numeric/string/concurrency/time/external-dep edges). Critical gaps → additional findings
+3. **Security Patterns** (depends on stage 1 scope + stage 2 input boundaries): 9 pattern pre-filters + OWASP classes on changed lines. Security findings always Critical/High → block merge
+
+## Quality Gate (merge decision)
+PASS only when ALL:
+- No open Critical issues (any stage)
+- No High security findings
+- Edge case gaps at least documented (P0 ones must have tests)
+
+## Fix Mode (`--fix`)
+Default = finding only. In fix mode ("fix and merge" / "auto-fix what's safe"): after Stage 3, apply **safe mechanical fixes** (null guards, parameterized queries, escape output, remove debug logs, explicit error returns, weak-crypto → bcrypt), one `fix:` commit each — then **re-run the full pipeline** and re-evaluate the gate.
+
+**Never auto-fix**: architectural/design findings (route to Design), security judgment (authz/SSRF allowlist), ambiguous logic, money/auth/data-integrity without clear single fix, edge-case gaps (need tests not code). Those stay BLOCK + flagged for human.
+
+Cap 2 fix iterations; if a fix introduces a new issue, stop and report. Gate notes: "X auto-fixed, re-verified clean" or "K human-required findings remain".
+
+## Output
+```
+Stage 1 — Review: [N critical, M major]
+Stage 2 — Edge Cases: [K gaps, L P0]
+Stage 3 — Security: [clean | N vulnerabilities]
+Gate: [PASS | BLOCK — reasons]
+```
+
+## Notes
+- Run on `git diff` scope (changed files only), not whole repo
+- If stage 1 finds no Critical, still run 2 & 3 (catch different issues)

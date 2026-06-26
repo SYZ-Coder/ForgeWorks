@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "mode": "default",
+    "disableBypassPermissionsMode": "disable",
+    "ask": ["Bash"],
+    "deny": ["WebSearch", "WebFetch"],
+    "allow": [
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git status:*)",
+      "Bash(git blame:*)",
+      "Bash(npm test:*)",
+      "Bash(jest:*)",
+      "Bash(pytest:*)",
+      "Bash(cargo test:*)",
+      "Bash(go test:*)",
+      "Bash(make:*)",
+      "Read",
+      "Grep",
+      "Glob"
+    ]
+  },
+  "allowManagedPermissionRulesOnly": true,
+  "allowManagedHooksOnly": true,
+  "strictKnownMarketplaces": ["internal"],
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "allowLocalBinding": false,
+      "allowAllUnixSockets": false,
+      "allowedDomains": ["api.internal.com"],
+      "deniedDomains": []
+    }
+  },
+  "fallbackModel": ["sonnet", "haiku"],
+  "compactionThreshold": 0.8,
+  "maxStopHookFirings": 3,
+  "skillBudgetPct": 0.02,
+  "toolSearchThreshold": 0.10
+}

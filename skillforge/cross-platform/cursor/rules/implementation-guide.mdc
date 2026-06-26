@@ -1,0 +1,33 @@
+---
+description: Implementation with TDD red-green-refactor loop, contract-driven, small commits, pre-review self-check. Triggers on "implement this feature", "write the code", "TDD", "red green refactor", "follow the design", "implement the API contract".
+globs: **/*.py,**/*.js,**/*.ts,**/*.tsx,**/*.jsx,**/*.java,**/*.go,**/*.rs,**/*.vue,**/*.kt,**/*.swift
+alwaysApply: false
+---
+# Implementation Guide Skill
+
+Bridge Design → Review. Implement in small verified steps via TDD, carrying forward the design contract + acceptance criteria. Code reaches review already tested and contract-compliant.
+
+## Core Principle: Small Steps, Verified Each Step
+Write a failing test → make it pass → refactor → repeat. Each step verifiable in seconds; design contract is the constant reference.
+
+## Methodology
+0. **Carry forward**: API contract + acceptance criteria + impact scope — if any missing, stop, go back
+1. **TDD loop**:
+   - Red: failing test encoding ONE behavior (describes behavior, not implementation; can't write test = design unclear → go back)
+   - Green: minimum code to pass (minimal/ugly fine, no optimization yet, no untested behavior YAGNI)
+   - Refactor: improve structure, tests stay green (no new behavior)
+2. **Contract-driven**: implement exactly to API contract — no extra/missing fields; every error catalog case → path + test; contract wrong → back to Design (update ADR), don't silently diverge
+3. **Small commits**: one behavior = one commit; Conventional Commits (`feat:`/`fix:`/`refactor:`/`test:`/`docs:`/`chore:`); each revertable; no "and also" commits
+4. **Isolate** concurrent work (worktree if needed)
+5. **Align to conventions**: match existing style (CLAUDE.md/lint/patterns); don't invent
+6. **Pre-review self-check**: all acceptance criteria have passing tests; no TODO/FIXME untracked; no commented code/debug logs; lint+type-check pass; ran Change Impact must-run set
+
+## Pitfalls
+- Implementation first, tests "later" — later never comes
+- Big-bang implementation — unverifiable, hard to review/revert
+- Beyond contract ("while I'm here…") — scope creep, YAGNI
+- Tests coupled to private internals — brittle
+- Silent divergence from contract — update design, don't drift
+
+## Gate
+READY FOR REVIEW only when: every acceptance criterion has a passing test + contract exact + lint/type clean + must-run set green.

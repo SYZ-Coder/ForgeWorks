@@ -1,0 +1,38 @@
+# QA Loop 质量门禁配置
+# 平台级通用配置 - 可按项目覆盖
+
+# 循环控制
+loop:
+  max_iterations: 5              # 最大循环次数(防失控)
+  converge_threshold: 0          # 收敛阈值: 每轮issue减少多少才算收敛(0=只要有减少)
+
+# 质量门禁 (gate) - 所有门禁通过才结束循环
+gates:
+  no_critical_issues: true       # 无Critical级别issue
+  no_major_issues: false         # 无Major级别issue(可放宽)
+  tests_pass: true               # 所有测试通过
+  coverage:
+    line_pct_min: 80             # 行覆盖率最低80%
+    branch_pct_min: 70           # 分支覆盖率最低70%
+    enabled: true                # 是否启用覆盖率门禁
+
+# Agent调度策略
+agents:
+  review_first: true             # 先review找问题再fix
+  parallel:
+    review_and_hunt: true        # review和bug-hunt并行(独立分析)
+  order:
+    - code-reviewer              # 找问题
+    - bug-fixer                  # 修问题
+    - test-runner                # 验证
+
+# 升级策略 (loop无法收敛时)
+escalation:
+  on_repeated_critical: true     # 连续2轮出现新Critical → 升级给用户
+  on_max_iterations: true        # 达到max_iterations未收敛 → 升级
+  ask_user: true                 # 升级时用AskUserQuestion征求决策
+
+# 项目特定覆盖示例 (取消注释按项目调整)
+# project_overrides:
+#   coverage:
+#     line_pct_min: 90   # 关键系统要求90%
